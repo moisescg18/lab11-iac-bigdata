@@ -1,5 +1,3 @@
-
-
 services:
   floci:
     image: floci/floci:latest
@@ -8,6 +6,11 @@ services:
       - "4566:4566"
     volumes:
       - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+      FLOCI_RUN_AS_ROOT: "true"
     restart: unless-stopped
 
   glue5:
